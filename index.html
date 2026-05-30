@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantMedic AI - Central Operating System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;600;700&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="brand-logo animate-bounce">
+                <i class="fa-solid fa-microchip"></i> PM-AI OS
+            </div>
+            <div class="brand-text">
+                <span class="title-main">PlantMedic AI</span>
+                <span class="title-sub">Robotic Spot Treatment System (Hardware Simulator)</span>
+            </div>
+        </div>
+        <div class="nav-status">
+            <span class="badge-sim">
+                <i class="fa-solid fa-wifi ping-effect"></i> VIRTUAL CLOUD CONNECTED
+            </span>
+            <span class="live-clock" id="live-clock">00:00:00</span>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        
+        <div class="left-column">
+            
+            <section class="card border-green">
+                <h2 class="card-title text-green">
+                    <i class="fa-solid fa-sliders"></i> ศูนย์ควบคุมระบบปฏิบัติการ (CONTROL DASHBOARD)
+                </h2>
+                <div class="control-grid">
+                    <button onclick="startFullScan()" id="btn-scan" class="btn btn-primary">
+                        <i class="fa-solid fa-play"></i> <span>เริ่มสแกนออโต้ (AI Auto)</span>
+                    </button>
+                    <button onclick="resetSimulation()" class="btn btn-secondary">
+                        <i class="fa-solid fa-rotate-right"></i> <span>รีเซ็ตค่าจำลอง</span>
+                    </button>
+                    
+                    <div class="mode-toggle-box">
+                        <span class="status-box-title">โหมดปัจจุบัน</span>
+                        <button id="btn-mode-toggle" onclick="toggleMode()" class="btn-mode auto">AUTOMATIC</button>
+                    </div>
+                </div>
+
+                <div id="manual-panel" class="manual-control-panel default-disabled">
+                    <p class="panel-subtitle"><i class="fa-solid fa-gamepad"></i> แผงบังคับเคลื่อนที่ด้วยตนเอง (Manual Override)</p>
+                    
+                    <div class="speed-control-box">
+                        <label class="text-xs text-grey"><i class="fa-solid fa-gauge-high"></i> ความเร็วมอเตอร์ (Wheel PWM): <span id="txt-speed-val" class="text-amber font-digital">50%</span></label>
+                        <input type="range" min="10" max="100" value="50" class="speed-slider" id="speed-slider" oninput="updateSpeedMotor(this.value)">
+                    </div>
+
+                    <div class="dpad-wrapper">
+                        <div class="dpad">
+                            <button onclick="moveRobotManual('up')" class="dbtn up"><i class="fa-solid fa-caret-up"></i></button>
+                            <button onclick="moveRobotManual('left')" class="dbtn left"><i class="fa-solid fa-caret-left"></i></button>
+                            <button onclick="moveRobotManual('right')" class="dbtn right"><i class="fa-solid fa-caret-right"></i></button>
+                            <button onclick="moveRobotManual('down')" class="dbtn down"><i class="fa-solid fa-caret-down"></i></button>
+                        </div>
+                        
+                        <div class="spray-control-block">
+                            <button onclick="triggerManualSpray()" class="btn-spray-manual">
+                                <i class="fa-solid fa-spray-can-sparkles"></i> สั่งพ่นยารักษา
+                            </button>
+                            
+                            <div class="pressure-gauge-box">
+                                <span class="gauge-label">PUMP PRESSURE</span>
+                                <span id="txt-pressure" class="font-digital text-green">0.0 PSI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card relative overflow-hidden">
+                <div class="top-gradient-bar"></div>
+                <div class="card-header-flex">
+                    <h2 class="card-title">
+                        <i class="fa-solid fa-map-location-dot text-green"></i> พิกัดผืนฟาร์มจำลอง (FARM MATRIX GRID)
+                    </h2>
+                    <div class="legend">
+                        <span class="legend-item"><span class="dot dot-unscanned"></span> รอตรวจ</span>
+                        <span class="legend-item"><span class="dot dot-healthy"></span> ปกติ</span>
+                        <span class="legend-item"><span class="dot dot-sick animate-pulse"></span> พบโรค</span>
+                        <span class="legend-item"><span class="dot dot-treated"></span> รักษาแล้ว</span>
+                    </div>
+                </div>
+
+                <div class="farm-grid-wrapper">
+                    <div id="scanner-element" class="scanner-line hidden"></div>
+                    <div id="farm-grid-container" class="farm-grid"></div>
+                </div>
+
+                <div class="robot-track-bar">
+                    <div class="track-info">
+                        <div class="track-icon-wrapper">
+                            <i id="robot-icon-track" class="fa-solid fa-robot icon-grey"></i>
+                        </div>
+                        <div class="track-text">
+                            <span class="track-title">เทเลเมทรีการเคลื่อนที่หุ่นยนต์ (Telemetry Tracking)</span>
+                            <span id="robot-track-details" class="track-desc">หุ่นยนต์จอดนิ่งสแตนด์บายอยู่ที่สถานีหลัก (Base Station)</span>
+                        </div>
+                    </div>
+                    <div id="sprayer-effect" class="sprayer-badge hidden animate-pulse">
+                        <i class="fa-solid fa-droplet"></i> ปั๊มน้ำเปิด: กำลังพ่นยา...
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="right-column">
+            
+            <section class="card">
+                <h2 class="card-title text-green">
+                    <i class="fa-solid fa-eye"></i> ภาพฟีดจากกล้อง AI (ESP32-CAM Stream Vision)
+                </h2>
+                <div class="camera-screen">
+                    <div class="crt-lines"></div>
+                    
+                    <div id="camera-blank" class="camera-blank-state">
+                        <i class="fa-solid fa-camera camera-icon-placeholder"></i>
+                        <span>รอสัญญาณคำสั่งสแกนเพื่อเริ่มฟีดภาพสด AI</span>
+                    </div>
+
+                    <div id="camera-active-feed" class="camera-active-feed hidden">
+                        <div class="feed-header">
+                            <span class="badge-rec">LIVE AI</span>
+                            <span class="font-digital text-grey text-xs">LOSS: 0.038</span>
+                        </div>
+                        
+                        <div class="feed-center">
+                            <div id="camera-active-feed" class="camera-active-feed hidden">
+                        <div class="feed-header">
+                            <span class="badge-rec">LIVE AI</span>
+                            <span class="font-digital text-grey text-xs">LOSS: 0.038</span>
+                        </div>
+                        
+                        <div class="feed-center-wrapper">
+                            <div class="camera-crosshair">+</div> <div id="camera-target-box" class="target-box border-dashed-green">
+                                <i id="camera-leaf-icon" class="fa-solid fa-leaf text-green text-2xl"></i>
+                            </div>
+                            <span id="ai-analysis-text" class="analysis-status-text">พร้อมประมวลผล...</span>
+                        </div>
+
+                        <div class="feed-footer-info">
+                        </div>
+
+                        <div class="feed-footer-info">
+                            <span><strong>โมเดล:</strong> TensorFlow Lite (CNN)</span>
+                            <span><strong>ความแม่นยำ:</strong> <span id="ai-accuracy-val" class="text-green font-digital">0.0%</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-performance-box">
+                    <span class="small-title">ข้อมูลโครงสร้างสมองกล AI TRAINING</span>
+                    <div class="ai-stats-row">
+                        <div><span>ภาพตัวอย่างที่ใช้เทรน:</span> <strong class="text-green">2,400 ภาพ</strong></div>
+                        <div><span>สายพันธุ์โรคที่แยกแยะ:</span> <strong class="text-cyan">3 คลาส</strong></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="card-title">
+                    <i class="fa-solid fa-chart-line text-green"></i> ข้อมูลสรุปและคลาวด์แดชบอร์ด (IoT Analytics)
+                </h2>
+                
+                <div class="metrics-grid">
+                    <div class="metric-box-full">
+                        <div class="tank-header">
+                            <span class="metric-title"><i class="fa-solid fa-flask"></i> ระดับน้ำสารละลายที่เหลือในถังหุ่นยนต์</span>
+                            <span id="dash-tank-level" class="font-digital text-cyan font-bold">100%</span>
+                        </div>
+                        <div class="tank-bar-bg">
+                            <div id="tank-bar-fill" class="tank-bar-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-box">
+                        <span class="metric-title">พบโรคพืชสะสม</span>
+                        <span id="dash-sick-count" class="metric-value font-digital text-grey">0 <span class="text-xs">ต้น</span></span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-title">สารเคมีที่ประหยัดได้</span>
+                        <span id="dash-eco-saved" class="metric-value font-digital text-green">0%</span>
+                    </div>
+                </div>
+
+                <div class="eco-calculator">
+                    <p class="calc-title"><i class="fa-solid fa-leaf text-green"></i> สถิติปริมาณยาเปรียบเทียบเชิงวิเคราะห์</p>
+                    <div class="calc-row">
+                        <span>ถ้าระบบเดิม (พ่นปูพรมท่วมทั้งไร่):</span>
+                        <span class="font-digital">6.00 ลิตร</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>ระบบหุ่นยนต์ PM-AI พ่นรักษาจริง:</span>
+                        <span id="calc-used-real" class="font-digital text-cyan">0.00 ลิตร</span>
+                    </div>
+                </div>
+
+                <div class="log-panel">
+                    <span class="log-panel-title">
+                        <i class="fa-solid fa-terminal text-green"></i> บันทึกสัญญาณข้อมูลแบบเรียลไทม์ (Live Logs)
+                    </span>
+                    <div id="log-container" class="log-container">
+                        <div class="log-empty">ระบบสแตนด์บาย รอรับคำสั่ง...</div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="problem-statement-box">
+            <strong class="problem-title"><i class="fa-solid fa-triangle-exclamation text-amber"></i> ปัญหาและวัตถุประสงค์หลักโครงงาน (Problem Statement):</strong>
+            <p>"ปัจจุบันการฉีดยารักษาโรคพืชในแปลงเกษตรกรรมใช้วิธีการพ่นแบบปูพรมทั้งแปลง สิ้นเปลืองทั้งงบประมาณและทำให้สารตกค้างสู่ดินและสิ่งแวดล้อมโดยไม่จำเป็น โครงงาน PlantMedic AI ออกแบบมาเพื่อผสานกล้อง AI (ESP32-CAM) ตรวจจุดเกิดโรคพืช และส่งพิกัดให้ตัวรถวิ่งเข้าไปฉีดรักษาระงับปัญหาเฉพาะต้นป่วยนั้นทันที เพื่อลดการใช้สารเคมีลงถึงขีดสุดและเพิ่มความแม่นยำด้วยเทคโนโลยีอัตโนมัติ"</p>
+        </div>
+        <p>© 2026 PlantMedic AI Project - Virtual Concept Web Simulator for Competitions</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <div id="custom-alert-modal" class="custom-modal-backdrop hidden">
+        <div class="custom-modal-content">
+            <div class="modal-icon-wrapper">
+                <i class="fa-solid fa-triangle-exclamation animate-bounce"></i>
+            </div>
+            <h3 class="modal-title">ระบบจำลองฮาร์ดแวร์ขัดข้อง</h3>
+            <p id="custom-alert-message" class="modal-message">ข้อความแจ้งเตือน...</p>
+            <button onclick="closeCustomAlert()" class="btn-modal-close">
+                <i class="fa-solid fa-circle-check"></i> รับทราบและตกลง
+            </button>
+        </div>
+    </div>
+</body>
+</html>

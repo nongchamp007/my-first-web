@@ -1,0 +1,348 @@
+/* --- GLOBAL CONFIGURATION --- */
+:root {
+    --bg-main: #050912;
+    --bg-card: rgba(14, 24, 43, 0.75);
+    --bg-inner: #020614;
+    --color-text: #f8fafc;
+    --color-muted: #64748b;
+    --green-neon: #10b981;
+    --green-glow: rgba(16, 185, 129, 0.2);
+    --rose-neon: #ef4444;
+    --cyan-neon: #06b6d4;
+    --amber-neon: #f59e0b;
+    --border-color: #1e293b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Sarabun', sans-serif;
+    background-color: var(--bg-main);
+    background-image: radial-gradient(at top, #0c1830, #020614, #000);
+    color: var(--color-text);
+    min-height: 100vh;
+}
+.font-digital { font-family: 'Orbitron', sans-serif; }
+.text-green { color: var(--green-neon); }
+.text-rose { color: var(--rose-neon); }
+.text-cyan { color: var(--cyan-neon); }
+.text-amber { color: var(--amber-neon); }
+.text-grey { color: var(--color-muted); }
+.text-xs { font-size: 11px; }
+.hidden { display: none !important; }
+.relative { position: relative; }
+.overflow-hidden { overflow: hidden; }
+
+/* --- NAVBAR BAR --- */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 1.5rem; background-color: rgba(2, 6, 20, 0.85);
+    backdrop-filter: blur(10px); border-b: 1px solid rgba(16, 185, 129, 0.2);
+    position: sticky; top: 0; z-index: 100;
+}
+.nav-brand { display: flex; align-items: center; gap: 0.75rem; }
+.brand-logo {
+    background-color: var(--green-neon); color: #020614;
+    padding: 0.5rem 0.75rem; border-radius: 0.5rem;
+    font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.25rem;
+    box-shadow: 0 0 15px var(--green-glow);
+}
+.brand-text { display: flex; flex-direction: column; }
+.title-main { font-family: 'Rajdhani', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--green-neon); }
+.title-sub { font-size: 0.7rem; color: var(--color-muted); }
+.nav-status { display: flex; align-items: center; gap: 1rem; }
+.badge-sim {
+    background-color: rgba(16, 185, 129, 0.1); color: var(--green-neon);
+    padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.7rem;
+    border: 1px solid rgba(16, 185, 129, 0.3); font-family: 'Orbitron', sans-serif;
+}
+.live-clock { font-family: 'Orbitron', sans-serif; font-size: 0.75rem; color: var(--color-muted); background-color: #0d1527; padding: 0.25rem 0.75rem; border-radius: 0.25rem; border: 1px solid var(--border-color); }
+
+/* --- LAYOUT GRID CONFIG --- */
+.main-container { max-width: 1280px; margin: 1.5rem auto; padding: 0 1.5rem; display: grid; grid-template-columns: 1.75fr 1.25fr; gap: 1.5rem; }
+@media (max-width: 968px) { .main-container { grid-template-columns: 1fr; } }
+.left-column, .right-column { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* --- CARDS DESIGN --- */
+.card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1rem; padding: 1.25rem; backdrop-filter: blur(4px); }
+.border-green { border: 1px solid rgba(16, 185, 129, 0.35); box-shadow: 0 0 15px rgba(16, 185, 129, 0.05); }
+.card-title { font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+.top-gradient-bar { position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(to right, var(--green-neon), var(--cyan-neon)); }
+.card-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.legend { display: flex; gap: 0.65rem; font-size: 0.7rem; color: var(--color-muted); }
+.legend-item { display: flex; align-items: center; gap: 0.25rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot-unscanned { background-color: #1e293b; border: 1px solid #475569; }
+.dot-healthy { background-color: var(--green-neon); }
+.dot-sick { background-color: var(--rose-neon); }
+.dot-treated { background-color: var(--cyan-neon); }
+
+/* --- BUTTONS & MODE OVERRIDE --- */
+.control-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+@media (max-width: 540px) { .control-grid { grid-template-columns: 1fr; } }
+.btn { border: none; border-radius: 0.5rem; padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.85rem; transition: all 0.2s; }
+.btn-primary { background: linear-gradient(to right, #059669, #0d9488); color: #020614; font-weight: bold; }
+.btn-primary:hover { opacity: 0.9; box-shadow: 0 0 10px var(--green-glow); }
+.btn-secondary { background-color: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
+.btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.mode-toggle-box { background-color: var(--bg-inner); padding: 0.4rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: center; }
+.status-box-title { font-size: 10px; color: var(--color-muted); font-weight: bold; text-transform: uppercase; margin-bottom: 2px; }
+.btn-mode { border: none; padding: 0.3rem; font-family: 'Orbitron', sans-serif; font-size: 0.8rem; font-weight: bold; border-radius: 4px; cursor: pointer; text-align: center; transition: all 0.3s; }
+.btn-mode.auto { background-color: rgba(16, 185, 129, 0.15); color: var(--green-neon); border: 1px solid var(--green-neon); }
+.btn-mode.manual { background-color: rgba(245, 158, 11, 0.15); color: var(--amber-neon); border: 1px solid var(--amber-neon); }
+
+/* --- D-PAD MANUAL BUTTONS --- */
+.manual-control-panel { background-color: var(--bg-inner); border: 1px solid #233149; border-radius: 0.75rem; padding: 1rem; margin-top: 0.5rem; transition: all 0.3s ease; }
+.default-disabled { opacity: 0.15; pointer-events: none; filter: grayscale(1); }
+.panel-subtitle { font-size: 0.75rem; color: var(--color-muted); margin-bottom: 0.75rem; font-weight: bold; }
+.dpad-wrapper { display: flex; align-items: center; justify-content: space-around; gap: 1rem; }
+.dpad { position: relative; width: 110px; height: 110px; }
+.dbtn { position: absolute; width: 35px; height: 35px; background-color: #1e293b; border: 1px solid #475569; color: #fff; cursor: pointer; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.dbtn:active { background-color: var(--amber-neon); color: #000; }
+.dbtn.up { top: 0; left: 37px; }
+.dbtn.left { top: 37px; left: 0; }
+.dbtn.right { top: 37px; right: 0; }
+.dbtn.down { bottom: 0; left: 37px; }
+.btn-spray-manual { background: linear-gradient(to right, #06b6d4, #0891b2); color: #000; border: none; padding: 0.85rem 1.25rem; font-weight: bold; border-radius: 0.5rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 0 10px rgba(6, 182, 212, 0.2); }
+
+/* --- PLANT CELLS MATRIX MAP --- */
+.farm-grid-wrapper { background-color: var(--bg-inner); border-radius: 0.75rem; border: 1px solid var(--border-color); padding: 1rem; position: relative; }
+.farm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+@media (max-width: 480px) { .farm-grid { grid-template-columns: repeat(2, 1fr); } }
+.plant-card { border: 2px solid #1e293b; background-color: rgba(15, 23, 42, 0.9); color: var(--color-muted); border-radius: 0.5rem; padding: 1.1rem 0.5rem; display: flex; flex-direction: column; align-items: center; position: relative; transition: all 0.2s; }
+.plant-id { position: absolute; top: 2px; left: 5px; font-family: monospace; font-size: 9px; color: #475569; }
+.plant-card.active-robot-here { border-color: var(--amber-neon) !important; box-shadow: 0 0 12px var(--amber-neon); background-color: rgba(245, 158, 11, 0.05); }
+.plant-card-unscanned { border-color: #1e293b; color: #475569; }
+.plant-card-healthy { border-color: rgba(16, 185, 129, 0.4); color: var(--green-neon); }
+.plant-card-sick { border-color: var(--rose-neon); color: var(--rose-neon); }
+.plant-card-treated { border-color: var(--cyan-neon); color: var(--cyan-neon); }
+.plant-label { font-size: 11px; font-weight: 600; margin-top: 5px; text-align: center; }
+
+/* เรดาร์วิ่งสแกน */
+.scanner-line { position: absolute; left: 0; right: 0; height: 2px; background-color: var(--green-neon); box-shadow: 0 0 12px var(--green-neon); z-index: 10; pointer-events: none; animation: radar-scan 2.5s linear infinite; }
+@keyframes radar-scan { 0% { top: 0%; } 50% { top: 100%; } 100% { top: 0%; } }
+
+/* --- TELEMETRY TRACK BAR --- */
+.robot-track-bar { margin-top: 1rem; padding: 0.6rem 0.75rem; background-color: #090f1d; border-radius: 0.5rem; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+.track-info { display: flex; align-items: center; gap: 0.5rem; }
+.track-icon-wrapper { background-color: #020614; padding: 0.4rem; border-radius: 0.375rem; border: 1px solid var(--border-color); }
+.icon-grey { color: #475569; }
+.track-text { display: flex; flex-direction: column; }
+.track-title { font-size: 11px; font-weight: 600; }
+.track-desc { font-size: 10px; color: #64748b; }
+.sprayer-badge { background-color: rgba(6, 182, 212, 0.15); color: var(--cyan-neon); border: 1px solid rgba(6, 182, 212, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 10px; font-weight: bold; }
+
+/* --- AI VISION GRAPHICS SCREEN --- */
+.camera-screen { position: relative; aspect-ratio: 16 / 9; background-color: #000; border-radius: 0.5rem; border: 1px solid var(--border-color); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.crt-lines { position: absolute; inset: 0; background: linear-gradient(rgba(18,24,38,0) 50%, rgba(0,0,0,0.15) 50%); background-size: 100% 4px; pointer-events: none; z-index: 5; }
+.camera-blank-state { text-align: center; color: #334155; font-size: 11px; }
+.camera-icon-placeholder { font-size: 1.5rem; display: block; margin-bottom: 0.25rem; }
+.camera-active-feed { width: 100%; height: 100%; padding: 0.75rem; display: flex; flex-direction: column; justify-content: space-between; z-index: 2; }
+.feed-header { display: flex; justify-content: space-between; align-items: center; }
+.badge-rec { background-color: var(--green-neon); color: #000; font-size: 9px; font-weight: bold; padding: 1px 4px; border-radius: 2px; font-family: 'Orbitron', sans-serif; }
+.feed-center { display: flex; flex-direction: column; align-items: center; margin: auto 0; }
+.target-box { width: 60px; height: 60px; border-radius: 0.375rem; display: flex; align-items: center; justify-content: center; margin-bottom: 0.25rem; }
+.border-dashed-green { border: 2px dashed var(--green-neon); }
+.border-solid-rose { border: 2px solid var(--rose-neon); background-color: rgba(127, 29, 29, 0.3); }
+.analysis-status-text { font-size: 10px; font-weight: bold; padding: 0.2rem 0.5rem; background-color: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); color: var(--green-neon); border-radius: 4px; }
+.feed-footer-info { background-color: rgba(15, 23, 42, 0.9); padding: 0.4rem; border-radius: 4px; font-size: 9px; display: flex; justify-content: space-between; }
+.ai-performance-box { background-color: var(--bg-inner); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.5rem; margin-top: 0.5rem; }
+.small-title { font-family: 'Orbitron', sans-serif; font-size: 10px; color: var(--color-muted); display: block; margin-bottom: 0.25rem; }
+.ai-stats-row { display: flex; justify-content: space-between; font-size: 11px; }
+
+/* --- TANK METER & IoT METRICS --- */
+.metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 0.75rem; }
+.metric-box-full { grid-column: span 2; background-color: var(--bg-inner); border: 1px solid var(--border-color); padding: 0.75rem; border-radius: 0.5rem; }
+.tank-header { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 0.35rem; }
+.tank-bar-bg { width: 100%; height: 8px; background-color: #1e293b; border-radius: 4px; overflow: hidden; }
+.tank-bar-fill { height: 100%; background: linear-gradient(to right, var(--cyan-neon), #0284c7); transition: width 0.4s ease; }
+.metric-box { background-color: var(--bg-inner); border: 1px solid var(--border-color); padding: 0.6rem; border-radius: 0.5rem; text-align: center; }
+.metric-title { font-size: 10px; color: var(--color-muted); display: block; }
+.metric-value { font-size: 1.15rem; font-weight: bold; }
+
+/* --- ECO METRIC CALCULATOR --- */
+.eco-calculator { background-color: rgba(16, 185, 129, 0.02); border: 1px dashed rgba(16, 185, 129, 0.2); padding: 0.6rem; border-radius: 0.5rem; margin-bottom: 0.75rem; font-size: 11px; }
+.calc-title { font-weight: bold; margin-bottom: 0.25rem; }
+.calc-row { display: flex; justify-content: space-between; padding: 0.15rem 0; color: var(--color-muted); }
+
+/* --- LIVE LOG PANELS --- */
+.log-panel { background-color: var(--bg-inner); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.6rem; }
+.log-panel-title { font-size: 10px; font-weight: 600; display: block; margin-bottom: 0.4rem; }
+.log-container { display: flex; flex-direction: column; gap: 0.25rem; max-height: 90px; overflow-y: auto; font-size: 11px; color: var(--color-muted); }
+.log-item { display: flex; justify-content: space-between; border-b: 1px solid #0d1527; padding-bottom: 2px; }
+.log-empty { color: #334155; text-align: center; padding: 1rem 0; font-style: italic; }
+
+/* --- CODE ANIMATIONS EFFECT --- */
+.animate-bounce { animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.animate-pulse { animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+.ping-effect { animation: ping 1.2s infinite; }
+@keyframes ping { 75%, 100% { transform: scale(1.2); opacity: 0; } }
+
+/* --- FOOTER DESIGNS --- */
+.footer { padding: 1.5rem; font-size: 11px; color: #475569; border-top: 1px solid #1e293b; margin-top: 2rem; background-color: rgba(2, 6, 20, 0.4); }
+.problem-statement-box { max-width: 800px; margin: 0 auto 1.25rem auto; background-color: rgba(15, 23, 42, 0.4); border: 1px solid var(--border-color); padding: 1rem; border-radius: 0.5rem; text-align: left; color: #94a3b8; line-height: 1.5; }
+.problem-title { font-family: 'Rajdhani', sans-serif; font-size: 0.9rem; display: block; margin-bottom: 0.25rem; color: #cbd5e1; }
+
+/* ==========================================================================
+   🌟 ส่วนเพิ่มเติม: สไตล์ปุ่มปรับความเร็ว, เกจแรงดัน และเป้าเล็งกากบาท
+   ========================================================================== */
+
+/* กล่องแถบความเร็ว */
+.speed-control-box {
+    margin-bottom: 12px;
+    background: rgba(2, 6, 20, 0.5);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #1e293b;
+}
+.speed-slider {
+    width: 100%;
+    height: 6px;
+    background: #1e293b;
+    border-radius: 3px;
+    outline: none;
+    accent-color: var(--amber-neon); /* เปลี่ยนหัวปุ่มสไลด์เป็นสีส้ม */
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+/* บล็อกจัดตำแหน่งปุ่มพ่นยาคู่กับเกจแรงดัน */
+.spray-control-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 140px;
+}
+.pressure-gauge-box {
+    background-color: #020614;
+    border: 1px solid #233149;
+    padding: 6px;
+    border-radius: 6px;
+    text-align: center;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+.gauge-label {
+    font-size: 9px;
+    color: var(--color-muted);
+    display: block;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-bottom: 1px;
+}
+#txt-pressure {
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+    transition: color 0.2s;
+}
+
+/* เส้นกากบาทเล็งเป้าในจอกล้อง AI */
+.feed-center-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: auto 0;
+}
+.camera-crosshair {
+    position: absolute;
+    color: rgba(245, 158, 11, 0.25); /* สีส้มโปร่งแสงแนวไซไฟ */
+    font-size: 90px;
+    font-weight: 300;
+    font-family: monospace;
+    pointer-events: none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -58%); /* จัดให้อยู่กึ่งกลางเป้าเป๊ะๆ */
+    z-index: 1;
+}
+
+/* ==========================================================================
+   🚨 ส่วนเพิ่มเติม: หน้าต่างแจ้งเตือนกลางหน้าจอสุดล้ำ (Custom Alert Modal)
+   ========================================================================== */
+
+/* พื้นหลังสีดำโปร่งแสงและเบลอฉากหลัง */
+.custom-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(8px); /* เบลอหน้าเว็บด้านหลังเพิ่มความพรีเมียม */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* อยู่บนสุดของทุกองค์ประกอบ */
+    transition: all 0.3s ease-in-out;
+}
+
+/* ตัวกล่องข้อความเตือนกลางจอ */
+.custom-modal-content {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 2px solid #ef4444; /* ขอบสีแดงเตือนภัย */
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.25);
+    padding: 24px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    animation: modalSlideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ไอคอนสามเหลี่ยมเตือนภัย */
+.modal-icon-wrapper {
+    font-size: 42px;
+    color: #f59e0b; /* สีส้มเหลือง */
+    margin-bottom: 12px;
+}
+
+.modal-title {
+    color: #f8fafc;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.modal-message {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* ปุ่มกดปิดรับทราบ */
+.btn-modal-close {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%); /* ปุ่มสีเขียวไล่เฉด */
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    transition: all 0.2s;
+}
+
+.btn-modal-close:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+/* แอนิเมชันให้กล่องเด้งลอยขึ้นมาตอนเปิด */
+@keyframes modalSlideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
